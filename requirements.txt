@@ -1,0 +1,21 @@
+# Core framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# Audio analysis
+librosa>=0.10.1
+numpy>=1.24.0
+scipy>=1.11.0
+soundfile>=0.12.1
+
+# Audio extraction
+yt-dlp>=2023.11.16
+spotipy>=2.23.0
+httpx>=0.25.0
+
+# PDF generation
+reportlab>=4.0.0
+
+# Type validation
+pydantic>=2.5.0

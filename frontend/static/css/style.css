@@ -1,0 +1,615 @@
+/* ============================================
+   Lenseb Music Analysis — Stylesheet
+   ============================================ */
+
+:root {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #12122a;
+    --bg-card: #1a1a3e;
+    --bg-input: #222250;
+    --text-primary: #e8e8f0;
+    --text-secondary: #a0a0c0;
+    --text-muted: #6a6a90;
+    --accent: #6c5ce7;
+    --accent-hover: #7f70f0;
+    --accent-glow: rgba(108, 92, 231, 0.3);
+    --success: #2ecc71;
+    --error: #e74c3c;
+    --warning: #f39c12;
+    --youtube: #ff0000;
+    --spotify: #1db954;
+    --soundcloud: #ff5500;
+    --border: #2a2a55;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.2s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ---- Layout ---- */
+
+.app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    text-align: center;
+    padding: 40px 0 24px;
+}
+
+.logo {
+    font-size: 2.4rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent), #a29bfe, #fd79a8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+}
+
+.tagline {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-top: 4px;
+}
+
+.main {
+    padding-bottom: 60px;
+}
+
+.footer {
+    text-align: center;
+    padding: 24px 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+/* ---- Section Titles ---- */
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+/* ---- Input Section ---- */
+
+.input-section {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.url-input-wrapper {
+    display: flex;
+    gap: 12px;
+}
+
+.url-input {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color var(--transition);
+}
+
+.url-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.url-input::placeholder {
+    color: var(--text-muted);
+}
+
+.source-badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.badge-youtube { background: rgba(255,0,0,0.15); color: var(--youtube); }
+.badge-spotify { background: rgba(29,185,84,0.15); color: var(--spotify); }
+.badge-soundcloud { background: rgba(255,85,0,0.15); color: var(--soundcloud); }
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* ---- Upload Zone ---- */
+
+.upload-zone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+    border-color: var(--accent);
+    background: rgba(108, 92, 231, 0.05);
+}
+
+.upload-icon {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.upload-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.upload-subtext {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ---- Buttons ---- */
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition);
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--border); }
+
+.btn-accent {
+    background: linear-gradient(135deg, var(--accent), #a29bfe);
+    color: white;
+}
+.btn-accent:hover { opacity: 0.9; }
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--text-secondary); color: var(--text-primary); }
+
+.btn-small {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---- Progress ---- */
+
+.progress-section {
+    margin-bottom: 24px;
+}
+
+.progress-container {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.progress-header h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.progress-percent {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.progress-bar {
+    height: 6px;
+    background: var(--bg-input);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #a29bfe);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* ---- Error ---- */
+
+.error-section { margin-bottom: 24px; }
+
+.error-box {
+    background: rgba(231, 76, 60, 0.1);
+    border: 1px solid var(--error);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #ff6b6b;
+}
+
+.error-box strong { white-space: nowrap; }
+.error-box .btn { margin-left: auto; }
+
+/* ---- Results ---- */
+
+.export-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* ---- Cards ---- */
+
+.card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.sub-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 20px 0 12px;
+    color: var(--text-secondary);
+}
+
+/* ---- Profile Card ---- */
+
+.profile-card {
+    background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+    border-color: var(--accent);
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.track-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.track-artist {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.profile-badges {
+    display: flex;
+    gap: 8px;
+}
+
+.badge-large {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: var(--accent);
+    color: white;
+}
+
+.mood-badge {
+    background: linear-gradient(135deg, #e94560, #f39c12);
+}
+
+.profile-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ---- Bar Charts ---- */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+@media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+}
+
+.bar-chart { display: flex; flex-direction: column; gap: 8px; }
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-label {
+    width: 90px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-align: right;
+    text-transform: capitalize;
+    flex-shrink: 0;
+}
+
+.bar-track {
+    flex: 1;
+    height: 16px;
+    background: var(--bg-input);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.6s ease;
+}
+
+.bar-value {
+    width: 44px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: right;
+}
+
+/* ---- Instrument Chips ---- */
+
+.instrument-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    text-transform: capitalize;
+}
+
+.chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* ---- Canvas ---- */
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+}
+
+/* ---- Structure Timeline ---- */
+
+.structure-pattern {
+    font-family: 'Courier New', monospace;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 16px;
+    letter-spacing: 0.15em;
+}
+
+.structure-timeline {
+    display: flex;
+    width: 100%;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    gap: 2px;
+}
+
+.structure-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+    text-transform: uppercase;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+    min-width: 20px;
+}
+
+/* Section colors */
+.section-intro       { background: #3498db; }
+.section-verse       { background: #2ecc71; }
+.section-pre-chorus  { background: #1abc9c; }
+.section-chorus      { background: #e74c3c; }
+.section-bridge      { background: #9b59b6; }
+.section-instrumental{ background: #f39c12; }
+.section-outro       { background: #34495e; }
+.section-breakdown   { background: #e67e22; }
+.section-drop        { background: #e91e63; }
+.section-interlude   { background: #00bcd4; }
+.section-transition  { background: #607d8b; }
+.section-full_track  { background: #6c5ce7; }
+
+/* ---- Suno Card ---- */
+
+.suno-card {
+    border-color: #f39c12;
+    background: linear-gradient(135deg, var(--bg-card), rgba(243, 156, 18, 0.08));
+}
+
+.suno-prompt {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    padding: 16px;
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+    font-style: italic;
+}
+
+/* ---- Lyrics ---- */
+
+#lyrics-content p {
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+}
+
+#lyrics-content strong {
+    color: var(--text-primary);
+}
+
+/* ---- Toast ---- */
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.toast.hidden { opacity: 0; pointer-events: none; }
+.toast.visible { opacity: 1; }
+
+/* ---- Utility ---- */
+
+.hidden { display: none !important; }
+
+/* ---- Responsive ---- */
+
+@media (max-width: 600px) {
+    .app { padding: 0 12px; }
+    .header { padding: 24px 0 16px; }
+    .logo { font-size: 1.8rem; }
+    .input-section { padding: 20px; }
+    .url-input-wrapper { flex-direction: column; }
+    .export-bar { flex-direction: column; align-items: flex-start; }
+    .profile-stats { gap: 16px; }
+    .stat-value { font-size: 1.1rem; }
+}

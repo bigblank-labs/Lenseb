@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenseb — Music Analysis</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">Lenseb</h1>
+                <p class="tagline">Deep Music Analysis &amp; Suno Prompt Generator</p>
+            </div>
+        </header>
+
+        <!-- Input Section -->
+        <main class="main">
+            <section class="input-section">
+                <h2 class="section-title">Analyze a Track</h2>
+
+                <!-- URL Input -->
+                <div class="input-group">
+                    <div class="url-input-wrapper">
+                        <input
+                            type="text"
+                            id="url-input"
+                            class="url-input"
+                            placeholder="Paste a YouTube, Spotify, or SoundCloud URL..."
+                        >
+                        <button id="analyze-url-btn" class="btn btn-primary">Analyze</button>
+                    </div>
+                    <div class="source-badges">
+                        <span class="badge badge-youtube">YouTube</span>
+                        <span class="badge badge-spotify">Spotify</span>
+                        <span class="badge badge-soundcloud">SoundCloud</span>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>or</span>
+                </div>
+
+                <!-- File Upload -->
+                <div class="upload-zone" id="drop-zone">
+                    <div class="upload-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <p class="upload-text">Drag &amp; drop an audio file here</p>
+                    <p class="upload-subtext">or click to browse (MP3, WAV, FLAC, OGG, M4A, AAC)</p>
+                    <input type="file" id="file-input" accept=".mp3,.wav,.flac,.ogg,.m4a,.aac,.wma" hidden>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section hidden" id="progress-section">
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <h3 id="progress-step">Initializing...</h3>
+                        <span class="progress-percent" id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section hidden" id="error-section">
+                <div class="error-box">
+                    <strong>Error:</strong> <span id="error-message"></span>
+                    <button class="btn btn-small" id="dismiss-error">Dismiss</button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="results-section">
+                <!-- Export Bar -->
+                <div class="export-bar">
+                    <h2 class="section-title">Analysis Results</h2>
+                    <div class="export-buttons">
+                        <button class="btn btn-accent" id="copy-suno-btn">Copy Suno Prompt</button>
+                        <button class="btn btn-secondary" id="download-pdf-btn">Download PDF</button>
+                        <button class="btn btn-outline" id="copy-text-btn">Copy Text Report</button>
+                    </div>
+                </div>
+
+                <!-- Song Profile Card -->
+                <div class="card profile-card" id="profile-card">
+                    <div class="profile-header">
+                        <div>
+                            <h3 class="track-title" id="track-title">—</h3>
+                            <p class="track-artist" id="track-artist">—</p>
+                        </div>
+                        <div class="profile-badges">
+                            <span class="badge-large" id="genre-badge">—</span>
+                            <span class="badge-large mood-badge" id="mood-badge">—</span>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="bpm-value">—</span>
+                            <span class="stat-label">BPM</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="key-value">—</span>
+                            <span class="stat-label">Key</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="energy-value">—</span>
+                            <span class="stat-label">Energy</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="valence-value">—</span>
+                            <span class="stat-label">Valence</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="duration-value">—</span>
+                            <span class="stat-label">Duration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Waveform -->
+                <div class="card">
+                    <h3 class="card-title">Waveform</h3>
+                    <canvas id="waveform-canvas" width="900" height="120"></canvas>
+                </div>
+
+                <!-- Genre Breakdown -->
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="card-title">Genre Breakdown</h3>
+                        <div id="genre-bars" class="bar-chart"></div>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">Mood Profile</h3>
+                        <div id="mood-bars" class="bar-chart"></div>
+                    </div>
+                </div>
+
+                <!-- Instruments -->
+                <div class="card">
+                    <h3 class="card-title">Detected Instruments</h3>
+                    <div class="instrument-chips" id="instrument-chips"></div>
+                    <h4 class="sub-title">Instrument Timeline</h4>
+                    <canvas id="timeline-canvas" width="900" height="200"></canvas>
+                </div>
+
+                <!-- Tempo Graph -->
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="card-title">Tempo Variations</h3>
+                        <canvas id="tempo-canvas" width="420" height="180"></canvas>
+                    </div>
+                    <div class="card">
+                        <h3 class="card-title">Mood Timeline</h3>
+                        <canvas id="mood-timeline-canvas" width="420" height="180"></canvas>
+                    </div>
+                </div>
+
+                <!-- Song Structure -->
+                <div class="card">
+                    <h3 class="card-title">Song Structure</h3>
+                    <p class="structure-pattern" id="structure-pattern"></p>
+                    <div class="structure-timeline" id="structure-timeline"></div>
+                </div>
+
+                <!-- Lyrics -->
+                <div class="card">
+                    <h3 class="card-title">Lyrical Analysis</h3>
+                    <div id="lyrics-content"></div>
+                </div>
+
+                <!-- Suno Prompt -->
+                <div class="card suno-card">
+                    <h3 class="card-title">Suno AI Prompt</h3>
+                    <div class="suno-prompt" id="suno-prompt"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Lenseb Music Analysis v1.0</p>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast">
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
